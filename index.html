@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona favorita ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; user-select: none; }
+        .handwritten { font-family: 'Dancing Script', cursive; }
+        
+        /* Fondo animado suave */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #fff0f5, #fff5e6, #ffe4e6, #fff7ed);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- FONDO DE COLLAGE --- */
+        #bakugou-collage-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none; overflow: hidden;
+            opacity: 0.15; filter: grayscale(80%) sepia(20%);
+        }
+        .bg-poster { position: absolute; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+        /* Lluvia */
+        .heart { position: absolute; top: -10vh; color: #fff; pointer-events: none; z-index: 1; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* Estilos Polaroid */
+        .polaroid { transition: all 0.3s ease-in-out; }
+        .polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 50; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3); filter: none !important; }
+
+        /* Mascota */
+        #bakugou-pet { position: fixed; bottom: 20px; right: 20px; z-index: 100; cursor: grab; touch-action: none; transition: transform 0.1s; }
+        #bakugou-pet:active { cursor: grabbing; transform: scale(0.95); }
+        .speech-bubble {
+            position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(10px);
+            background: white; padding: 8px 12px; border-radius: 12px; font-size: 14px; font-weight: bold;
+            color: #d97706; white-space: nowrap; box-shadow: 0 4px 6px rgba(0,0,0,0.15); opacity: 0;
+            transition: all 0.3s ease; pointer-events: none; border: 2px solid #fdba74; visibility: hidden;
+        }
+        .show-bubble { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-10px); }
+
+        /* Confeti Global (Lluvia en toda la pantalla) */
+        @keyframes caerConfetti {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Scrollbar del chat invisible */
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex flex-col items-center justify-center p-4 relative">
+
+    <div id="bakugou-collage-bg">
+        <img src="bakudeku (1).jpeg" class="bg-poster w-48 h-64" style="top: -20px; left: -20px; transform: rotate(-15deg);">
+        <img src="bakudeku (2).jpeg" class="bg-poster w-40 h-56" style="top: 20%; left: 85%; transform: rotate(15deg);">
+        <img src="bakudeku (3).jpeg" class="bg-poster w-56 h-72" style="top: 50%; left: -50px; transform: rotate(10deg);">
+        <img src="bakudeku (4).jpeg" class="bg-poster w-44 h-60" style="bottom: -20px; right: 10%; transform: rotate(-8deg);">
+    </div>
+
+    <div id="hearts-container" class="absolute inset-0 pointer-events-none overflow-hidden h-full w-full"></div>
+
+    <div id="bakugou-pet">
+        <div id="bubble" class="speech-bubble">¡SHINEE! 💥</div>
+        <img src="bakugou.gif" onerror="this.src='https://media.tenor.com/Avs7Z4m3mJAAAAAj/bakugo-katsuki-mha.gif'" alt="Bakugou" class="w-24 md:w-32 h-auto drop-shadow-2xl select-none">
+    </div>
+
+    <main class="bg-white/60 backdrop-blur-md p-6 md:p-10 rounded-3xl shadow-2xl max-w-xl w-full text-center border border-white/40 z-10 relative my-8">
+        
+        <h1 class="handwritten text-5xl md:text-6xl text-rose-600 mb-4 drop-shadow-sm font-bold">Hola, florecita ❤️</h1>
+        
+        <p class="text-gray-900 mb-8 leading-relaxed font-semibold px-4">
+            Hice este rincón solo para nosotros. <br>
+            Porque cada segundo contigo es una aventura Plus Ultra. 💥
+        </p>
+
+        <div class="grid grid-cols-4 gap-2 md:gap-4 mb-10 px-2">
+            <div class="bg-white/80 p-2 md:p-4 rounded-xl shadow border border-rose-200"><span id="days" class="block text-2xl md:text-4xl font-bold text-rose-500">0</span><span class="text-[10px] uppercase text-gray-500 font-bold">Días</span></div>
+            <div class="bg-white/80 p-2 md:p-4 rounded-xl shadow border border-rose-200"><span id="hours" class="block text-2xl md:text-4xl font-bold text-rose-500">0</span><span class="text-[10px] uppercase text-gray-500 font-bold">Horas</span></div>
+            <div class="bg-white/80 p-2 md:p-4 rounded-xl shadow border border-rose-200"><span id="minutes" class="block text-2xl md:text-4xl font-bold text-rose-500">0</span><span class="text-[10px] uppercase text-gray-500 font-bold">Min</span></div>
+            <div class="bg-white/80 p-2 md:p-4 rounded-xl shadow border border-rose-200"><span id="seconds" class="block text-2xl md:text-4xl font-bold text-rose-500">0</span><span class="text-[10px] uppercase text-gray-500 font-bold">Seg</span></div>
+        </div>
+
+        <div class="flex justify-center mb-12 px-4">
+            <div class="relative w-full max-w-sm bg-white rounded-xl overflow-hidden shadow-2xl border-2 border-orange-400 transform hover:scale-105 transition duration-300">
+                <div class="bg-gradient-to-r from-orange-500 to-yellow-400 p-3 flex justify-between items-center">
+                    <span class="text-white font-bold tracking-widest text-sm">HERO LICENSE</span>
+                    <span class="bg-white text-orange-600 text-xs font-bold px-2 py-1 rounded">No. 1</span>
+                </div>
+                <div class="p-4 flex gap-4 bg-orange-50 text-left">
+                    <div class="w-24 h-32 flex-shrink-0 border-2 border-orange-300 rounded-md overflow-hidden shadow-sm">
+                        <img src="flor (1).jpg" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x150?text=Tu+Foto'">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center space-y-2">
+                        <div><p class="text-[10px] text-gray-500 uppercase font-bold">Name</p><p class="text-gray-900 font-black text-lg leading-none">FLORECITA ❤️</p></div>
+                        <div><p class="text-[10px] text-gray-500 uppercase font-bold">Quirk</p><p class="text-orange-600 font-bold text-xs bg-white border border-orange-200 px-2 py-1 rounded inline-block">✨ Enamorarme ✨</p></div>
+                        <div class="flex gap-2">
+                            <div><p class="text-[10px] text-gray-500 uppercase font-bold">Rank</p><p class="text-gray-800 text-xs font-bold">S++</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 p-2 text-center border-t border-gray-200"><p class="text-[10px] text-gray-400 font-mono tracking-widest">PLUS ULTRA • FOREVER YOURS</p></div>
+            </div>
+        </div>
+
+        <div class="mb-12 px-2">
+            <h2 class="handwritten text-3xl text-rose-600 mb-6 font-bold">Ábrela cuando...</h2>
+            <div class="grid grid-cols-1 gap-3">
+                <div class="bg-white rounded-lg shadow border border-blue-100 overflow-hidden">
+                    <div onclick="toggleSobre('sobre1')" class="p-3 bg-blue-50 cursor-pointer flex justify-between items-center hover:bg-blue-100 transition">
+                        <span class="text-sm font-bold text-blue-800">☁️ Me extrañes</span> <span>⬇️</span>
+                    </div>
+                    <div id="sobre1" class="hidden p-4 text-sm text-gray-600 italic">"Cierra los ojos. Estoy pensando en ti justo ahora. Te veré pronto. ❤️"</div>
+                </div>
+                <div class="bg-white rounded-lg shadow border border-yellow-100 overflow-hidden">
+                    <div onclick="toggleSobre('sobre2')" class="p-3 bg-yellow-50 cursor-pointer flex justify-between items-center hover:bg-yellow-100 transition">
+                        <span class="text-sm font-bold text-yellow-800">😢 Estés triste</span> <span>⬇️</span>
+                    </div>
+                    <div id="sobre2" class="hidden p-4 text-sm text-gray-600 italic">"Incluso los héroes lloran. Tómate tu tiempo, yo estoy aquí para sostenerte."</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-12">
+            <h2 class="handwritten text-3xl text-rose-600 mb-6">Nuestros Momentos</h2>
+            <div class="flex flex-wrap justify-center items-center gap-4">
+                <div class="polaroid bg-white p-2 pb-8 shadow-lg -rotate-3 w-32 cursor-pointer"><img src="flor (2).jpg" onerror="this.src='https://placehold.co/150x150?text=Foto+1'" class="w-full h-32 object-cover grayscale hover:grayscale-0 transition"><p class="text-center text-xs font-bold mt-2 text-gray-500">Tú ❤️</p></div>
+                <div class="polaroid bg-white p-2 pb-8 shadow-lg rotate-3 w-32 cursor-pointer z-10"><img src="flor (3).jpg" onerror="this.src='https://placehold.co/150x150?text=Foto+2'" class="w-full h-32 object-cover grayscale hover:grayscale-0 transition"><p class="text-center text-xs font-bold mt-2 text-gray-500">tambien tu jsjsj</p></div>
+                <div class="polaroid bg-white p-2 pb-8 shadow-lg -rotate-2 w-32 cursor-pointer"><img src="flor (4).jpg" onerror="this.src='https://placehold.co/150x150?text=Foto+3'" class="w-full h-32 object-cover grayscale hover:grayscale-0 transition"><p class="text-center text-xs font-bold mt-2 text-gray-500">Love</p></div>
+            </div>
+        </div>
+
+        <div class="mb-10 text-left bg-white/50 p-6 rounded-xl border border-white/60">
+            <h3 class="font-bold text-xl text-gray-800 mb-4 flex items-center gap-2">💥 Misiones Pendientes</h3>
+            <div class="space-y-3">
+                <div class="bg-white border-l-4 border-green-500 p-3 rounded shadow hover:scale-105 transition group">
+                    <div class="flex justify-between"><h4 class="font-bold text-gray-800">Cita de Comida 🍔</h4><span class="text-xs text-green-600 font-bold bg-green-100 px-2 rounded-full h-fit">Rango A</span></div>
+                    <button onclick="aceptarMision(this)" class="mt-2 w-full bg-gray-100 hover:bg-green-500 hover:text-white text-gray-600 text-xs font-bold py-2 rounded transition">ACEPTAR MISIÓN</button>
+                </div>
+                <div class="bg-gray-800 border-l-4 border-rose-600 p-3 rounded shadow hover:scale-105 transition">
+                    <div class="flex justify-between"><h4 class="font-bold text-white">Amarte Siempre ❤️</h4><span class="text-xs text-white font-bold bg-rose-600 px-2 rounded-full h-fit animate-pulse">Rango S+</span></div>
+                    <button onclick="aceptarMision(this)" class="mt-2 w-full bg-gradient-to-r from-rose-600 to-orange-500 text-white text-xs font-bold py-2 rounded shadow transition transform active:scale-95">¡PLUS ULTRA! (ACEPTAR)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-12 text-center w-full max-w-sm mx-auto">
+            <div class="bg-gray-900 rounded-xl p-4 shadow-2xl border-2 border-orange-500 relative">
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-orange-500 text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Estado Actual</div>
+                <p id="baku-mood-text" class="text-white font-bold italic mb-4 mt-2 min-h-[40px] text-sm">"¿Cómo estás hoy? ¡Dímelo ya!"</p>
+                <div class="flex justify-center gap-2">
+                    <button onclick="setMood('happy')" class="bg-green-500 text-white p-2 rounded-lg text-[10px] font-bold">😁 Feliz</button>
+                    <button onclick="setMood('sad')" class="bg-blue-500 text-white p-2 rounded-lg text-[10px] font-bold">😢 Triste</button>
+                    <button onclick="setMood('angry')" class="bg-red-500 text-white p-2 rounded-lg text-[10px] font-bold">😡 Enojada</button>
+                    <button onclick="setMood('love')" class="bg-pink-500 text-white p-2 rounded-lg text-[10px] font-bold">🥰 Mimosa</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-12 w-full max-w-sm mx-auto bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-200">
+            <div class="bg-gray-900 p-3 flex items-center gap-3">
+                <div class="relative">
+                    <img src="bakudeku (23).jpeg" class="w-10 h-10 rounded-full border-2 border-orange-500 object-cover" alt="Bakugou">
+                    <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-gray-900 animate-pulse"></div>
+                </div>
+                <div class="text-left">
+                    <h4 class="text-white font-bold text-sm">Katsuki 💥</h4>
+                    <p class="text-orange-400 text-[10px]">Escribiendo...</p>
+                </div>
+            </div>
+            <div id="chat-container" class="h-56 p-4 overflow-y-auto flex flex-col gap-3 bg-gray-100 scrollbar-hide"></div>
+            <div class="p-3 bg-white border-t border-gray-200 flex items-center gap-2">
+                <div class="bg-gray-100 rounded-full h-8 flex-1 px-3 text-xs text-gray-400 flex items-center">Responder...</div>
+                <div class="text-orange-500 font-bold">➤</div>
+            </div>
+        </div>
+
+        <div class="mb-12 w-full max-w-lg mx-auto px-4">
+            <h3 class="text-rose-600 font-bold mb-2 text-sm uppercase tracking-widest">Nivel de Amor</h3>
+            <div class="relative w-full h-6 bg-gray-200 rounded-full border-2 border-gray-800 overflow-hidden">
+                <div id="love-bar" class="h-full bg-gradient-to-r from-orange-400 via-red-500 to-rose-600 w-0 flex items-center justify-end px-2 transition-all duration-[3000ms] ease-out relative">
+                    <span class="text-white font-black text-[10px] italic z-10">LOADING...</span>
+                </div>
+            </div>
+            <div id="plus-ultra-text" class="hidden text-center mt-2">
+                <p class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600 animate-bounce">💥 ¡¡PLUS ULTRA!! 💥</p>
+            </div>
+        </div>
+
+        <div class="mb-16 w-full max-w-md mx-auto bg-white p-8 rounded-sm shadow-xl relative transform rotate-1 hover:rotate-0 transition duration-500" style="background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px;">
+            <div class="absolute top-4 right-4 text-rose-600 border-4 border-rose-600 rounded-full w-20 h-20 flex flex-col items-center justify-center transform rotate-12 opacity-80 pointer-events-none">
+                <span class="text-[10px] font-bold uppercase tracking-widest">Official</span>
+                <span class="text-xl font-black uppercase leading-none">LOVE</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest">Document</span>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-gray-900 mb-6 text-center border-b-2 border-gray-900 pb-4 tracking-wider">ACUERDO DE COMPAÑEROS</h2>
+            <div class="text-xs text-justify text-gray-700 leading-relaxed mb-8 font-serif space-y-4">
+                <p>Yo, <span id="nombre-firma-display" class="font-bold text-rose-600 text-base underline decoration-dotted px-1">_________________</span>, acepto ser la <b>Heroina</b> y dueña del corazón del creador de esta página.</p>
+                <p>Acepto recibir abrazos ilimitados y ser la prioridad #1. ❤️</p>
+            </div>
+            <div id="area-firma" class="flex flex-col gap-4 mt-8">
+                <input type="text" id="input-nombre" placeholder="Escribe tu nombre..." class="w-full border-b-2 border-gray-400 focus:border-rose-600 outline-none py-2 text-center font-handwritten text-2xl bg-transparent">
+                <button onclick="firmarContrato()" class="mt-2 bg-gray-900 hover:bg-rose-600 text-white text-xs font-bold py-3 px-6 rounded shadow-lg uppercase tracking-widest">✒️ Cerrar Trato</button>
+            </div>
+            <div id="mensaje-firmado" class="hidden text-center mt-6 p-4 bg-rose-50 border border-rose-100 rounded-lg">
+                <p class="text-4xl mb-2">🤝❤️</p>
+                <p class="text-rose-600 font-bold text-lg uppercase tracking-wider">¡TRATO HECHO!</p>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4 items-center">
+            <button onclick="toggleCarta()" class="w-full max-w-xs bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-full shadow-lg transition transform hover:-translate-y-1">💌 Leer carta</button>
+            <a href="ramo.html" class="w-full max-w-xs bg-gradient-to-r from-green-400 to-emerald-600 text-white font-bold py-3 rounded-full shadow-lg transition transform hover:-translate-y-1 border-2 border-white animate-bounce">💐 Ver tu regalo especial</a>
+            <button onclick="abrirEmergencia()" class="mt-4 text-xs font-bold text-red-500 border border-red-200 bg-red-50 hover:bg-red-100 py-2 px-4 rounded-full flex items-center gap-2 transition">🚨 Emergencia Tsundere</button>
+        </div>
+
+        <div id="carta" class="hidden mt-8 text-left bg-white/95 p-6 rounded-xl border-l-4 border-rose-500 shadow-inner">
+            <p class="text-gray-800 italic leading-relaxed text-sm md:text-base">
+                Hoy celebro tu vida, tu existencia y todo lo que eres.
+                No puedo evitar sonreír al pensar en todo el camino que hemos recorrido juntos,
+                en cada momento que nos ha ido construyendo con el tiempo.
+                <br><br>
+                No son solo días,
+                son risas, aprendizajes, silencios, tropiezos y abrazos
+                que nos enseñaron a amar con más calma, más profundidad
+                y más verdad.
+                <br><br>
+                Gracias por ser mi florecita,
+                por florecer incluso cuando el mundo pesa,
+                por recordarme que el amor no siempre necesita palabras grandes,
+                a veces solo necesita quedarse.
+                <br><br>
+                En tu cumpleaños quiero que recuerdes
+                lo valiosa que eres,
+                lo mucho que iluminas mi vida
+                y lo agradecido que estoy de compartir este camino contigo.
+                No prometo perfección,
+                pero sí elegirte, cuidarte
+                y celebrarte cada día.
+                <br><br>
+                Aquí estoy, hoy y siempre 💛🌷
+                <br><br>
+                <span class="font-bold text-rose-600">Feliz cumpleaños, amor. 💛🌷❤️</span>
+            </p>
+        </div>
+
+    </main>
+
+    <div id="modal-bakugou" class="fixed inset-0 z-[9999] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border-4 border-orange-500 relative overflow-hidden transform scale-95 transition-transform duration-300" id="modal-content">
+            <div class="absolute top-0 left-0 w-full h-4 bg-orange-500"></div>
+            <div class="p-8 text-center">
+                <img src="bakudeku (21).jpeg" class="w-24 h-24 rounded-full border-4 border-black mx-auto mb-4 object-cover shadow-lg">
+                <h3 class="text-xl font-black text-gray-900 mb-2 uppercase">¡OI! ¡ESCUCHA BIEN! 💢</h3>
+                <p id="frase-tsundere" class="text-lg text-gray-700 font-medium italic mb-6">"..."</p>
+                <button onclick="cerrarEmergencia()" class="bg-black text-white font-bold py-2 px-6 rounded-full hover:bg-orange-600 transition shadow-lg text-sm">Vale, ya entendí... ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. FUNCIÓN CONFETI GLOBAL (LLUVIA REAL) ---
+        function lanzarConfettiGlobal() {
+            for(let i=0; i<60; i++) {
+                const p = document.createElement('div');
+                p.innerText = ['🎉', '❤️', '📜', '✨', '💥'][Math.floor(Math.random()*5)];
+                p.style.position = 'fixed';
+                p.style.left = Math.random() * 100 + 'vw'; // ALEATORIO EN TODA LA PANTALLA
+                p.style.top = '-50px';
+                p.style.fontSize = Math.random() * 20 + 15 + 'px';
+                p.style.zIndex = '99999';
+                p.style.pointerEvents = 'none';
+                p.style.animation = `caerConfetti ${Math.random() * 2 + 1.5}s linear forwards`;
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 4000);
+            }
+        }
+
+        // --- 2. LOGICA DEL CHAT ---
+        const mensajesChat = [
+            { text: "Oi... Florecita.", delay: 1500 },
+            { text: "¿Ya viste todo lo que preparé? Tsk... 😒", delay: 3500 },
+            { text: "No creas que soy cursi, solo...", delay: 6000 },
+            { text: "Solo quería verte sonreír un poco. ❤️", delay: 9000 },
+            { text: "Feliz cumpleaños, idiota. 💥", delay: 11000 }
+        ];
+        const chatContainer = document.getElementById('chat-container');
+        function agregarMensaje(texto) {
+            const div = document.createElement('div');
+            div.className = "bg-white p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl shadow-sm text-sm text-gray-800 self-start max-w-[85%] transform translate-y-4 opacity-0 transition-all duration-500 border border-gray-200";
+            div.innerText = texto;
+            chatContainer.appendChild(div);
+            setTimeout(() => { div.classList.remove('translate-y-4', 'opacity-0'); }, 100);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        mensajesChat.forEach(msg => { setTimeout(() => agregarMensaje(msg.text), msg.delay); });
+
+        // --- 3. CONTRATO ---
+        function firmarContrato() {
+            const nombre = document.getElementById('input-nombre').value;
+            if(nombre.trim() === "") { alert("¡Oi! ¡Firma el contrato primero! 💢"); return; }
+            document.getElementById('nombre-firma-display').innerText = nombre;
+            document.getElementById('nombre-firma-display').classList.remove('decoration-dotted', 'text-base');
+            document.getElementById('nombre-firma-display').classList.add('font-handwritten', 'text-2xl');
+            document.getElementById('area-firma').style.display = 'none';
+            document.getElementById('mensaje-firmado').classList.remove('hidden');
+            document.getElementById('mensaje-firmado').classList.add('animate-bounce');
+            lanzarConfettiGlobal(); // AHORA LLUEVE EN TODA LA PANTALLA
+        }
+
+        // --- 4. DETECTOR DE HUMOR (NUEVO) ---
+        function setMood(mood) {
+            const txt = document.getElementById('baku-mood-text');
+            if(mood === 'happy') txt.innerText = "¡Tsk! Me alegra... Te ves linda cuando sonríes.";
+            else if(mood === 'sad') txt.innerText = "¿Quién fue? ¡Dime nombres! Voy a explotarlos. 💥";
+            else if(mood === 'angry') txt.innerText = "¡Ah! ¿Quieres pelear? ¡Ven aquí y dame un abrazo idiota!";
+            else if(mood === 'love') txt.innerText = "¡C-cállate! Yo también te quiero... mucho. ❤️";
+        }
+
+        // --- 5. SOBRES (NUEVO) ---
+        function toggleSobre(id) { document.getElementById(id).classList.toggle('hidden'); }
+
+        // --- 6. MEDIDOR PLUS ULTRA (NUEVO) ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = document.getElementById('love-bar');
+                    setTimeout(() => { bar.style.width = "100%"; bar.querySelector('span').innerText = "1000%"; }, 500);
+                    setTimeout(() => { document.getElementById('plus-ultra-text').classList.remove('hidden'); lanzarConfettiGlobal(); }, 3500);
+                }
+            });
+        });
+        observer.observe(document.getElementById('love-bar'));
+
+        // --- OTROS (Contador, Misiones, Etc) ---
+        const fechaInicio = new Date('2022-07-17T00:00:00'); 
+        function actualizarContador() {
+            const ahora = new Date(); const dif = ahora - fechaInicio;
+            document.getElementById('days').innerText = Math.floor(dif / (1000 * 60 * 60 * 24));
+            document.getElementById('hours').innerText = Math.floor((dif % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById('minutes').innerText = Math.floor((dif % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById('seconds').innerText = Math.floor((dif % (1000 * 60)) / 1000);
+        }
+        setInterval(actualizarContador, 1000); actualizarContador();
+
+        function aceptarMision(btn) {
+            btn.innerHTML = "¡ACEPTADA! ✅";
+            btn.className = "mt-2 w-full bg-black text-white text-xs font-bold py-2 rounded transition";
+            lanzarConfettiGlobal();
+        }
+
+        function toggleCarta() { document.getElementById('carta').classList.toggle('hidden'); }
+        
+        // Lluvia corazones fondo
+        function createHeart() {
+            const h = document.createElement('div'); h.classList.add('heart');
+            h.innerText = ['🧡', '💥', '❤️', '💣'][Math.floor(Math.random() * 4)];
+            h.style.left = Math.random() * 100 + 'vw'; h.style.fontSize = Math.random() * 20 + 10 + 'px';
+            h.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.getElementById('hearts-container').appendChild(h); setTimeout(() => h.remove(), 5000);
+        }
+        setInterval(createHeart, 500);
+
+        // Mascota
+        const pet = document.getElementById('bakugou-pet'); const bubble = document.getElementById('bubble');
+        let isDragging = false, startX, startY, initialLeft, initialTop;
+        const startDrag = (e) => { isDragging = true; startX = e.touches ? e.touches[0].clientX : e.clientX; startY = e.touches ? e.touches[0].clientY : e.clientY; const r = pet.getBoundingClientRect(); initialLeft = r.left; initialTop = r.top; pet.style.position = 'fixed'; pet.style.left = initialLeft+'px'; pet.style.top = initialTop+'px'; };
+        const doDrag = (e) => { if(!isDragging) return; if(e.cancelable) e.preventDefault(); const x = e.touches ? e.touches[0].clientX : e.clientX; const y = e.touches ? e.touches[0].clientY : e.clientY; pet.style.left = (initialLeft + x - startX) + 'px'; pet.style.top = (initialTop + y - startY) + 'px'; };
+        const stopDrag = () => { if(isDragging) { isDragging = false; bubble.classList.add('show-bubble'); setTimeout(()=>bubble.classList.remove('show-bubble'),2000); }};
+        pet.addEventListener('mousedown', startDrag); window.addEventListener('mousemove', doDrag); window.addEventListener('mouseup', stopDrag);
+        pet.addEventListener('touchstart', startDrag); window.addEventListener('touchmove', doDrag); window.addEventListener('touchend', stopDrag);
+
+        // Emergencia
+        const frasesTsundere = ["¡Levanta esa cara! ¡Eres mi novia, maldita sea!", "¿Quién fue? ¡DAME NOMBRES!", "Tsk... Ven aquí. Te daré un abrazo.", "¡Eres increíble! ¡No dejes que nadie te diga lo contrario!"];
+        function abrirEmergencia() { document.getElementById('frase-tsundere').innerText = frasesTsundere[Math.floor(Math.random()*frasesTsundere.length)]; document.getElementById('modal-bakugou').classList.remove('hidden'); setTimeout(() => { document.getElementById('modal-content').classList.remove('scale-95'); document.getElementById('modal-content').classList.add('scale-100'); }, 10); }
+        function cerrarEmergencia() { document.getElementById('modal-content').classList.remove('scale-100'); document.getElementById('modal-content').classList.add('scale-95'); setTimeout(() => document.getElementById('modal-bakugou').classList.add('hidden'), 200); }
+        
+        // Click efecto
+        document.addEventListener('click', (e) => {
+            const ex = document.createElement('div'); ex.innerText = '💥'; ex.style.position = 'fixed'; ex.style.left = (e.clientX-15)+'px'; ex.style.top = (e.clientY-15)+'px'; ex.style.fontSize = '30px'; ex.style.pointerEvents = 'none'; ex.style.zIndex='9999'; ex.style.animation = 'boom 0.5s ease-out forwards'; document.body.appendChild(ex); setTimeout(()=>ex.remove(),500);
+        });
+        const style = document.createElement("style"); style.innerText = `@keyframes boom { 0% {transform:scale(0.5);opacity:1} 100% {transform:scale(2);opacity:0} }`; document.head.appendChild(style);
+    </script>
+</body>
+</html>
